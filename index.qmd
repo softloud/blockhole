@@ -1,0 +1,75 @@
+---
+title: "blockhole"
+---
+
+```{r, message=FALSE, warning=FALSE}
+# general-purpose datascience packages
+library(tidyverse)
+
+# blockdata is the associated data package
+# devtools::install_github("softloud/blockdata")
+library(blockdata)
+
+# load data from bloackdata package
+blockdat <- blockdata::stream_obs
+
+```
+
+> Results from Jamie Gumbrell's observations of Nathan's block mining streams.
+
+
+```{r}
+total_blocks_mined <- max(blockdat$cumulative_blocks_mined)
+
+blockdat |> 
+  mutate(cumulative_blocks_mined_k = cumulative_blocks_mined / 1000) |>
+  ggplot(aes(x = date, y = cumulative_blocks_mined_k)) +
+  geom_line() +
+  labs(
+    title = "Cumulative Blocks Mined per Stream",
+    x = "Stream Date",
+    y = "Cumulative Blocks Mined (in thousands)",
+    subtitle = paste("Total Blocks Mined:", total_blocks_mined)
+  ) +
+  theme_minimal()
+
+
+```
+
+
+```{r}
+library(treemapify)
+
+blockdat |>
+  group_by(method) |>
+  summarise(blocks_mined = sum(total_blocks_mined)) |>
+  ggplot(aes(area = blocks_mined, fill = method, label = method)) +
+  geom_treemap() +
+  geom_treemap_text(colour = "white", place = "centre", grow = TRUE) +
+  labs(
+    title = "Total Blocks Mined by Method",
+    subtitle = paste("Total Blocks Mined:", total_blocks_mined)
+  ) +
+  theme_minimal()
+
+
+```
+
+
+```{r}
+total_hours <- max(blockdat$cumulative_hours)
+
+blockdat |> 
+  ggplot(aes(x = date, y = cumulative_hours)) +
+  geom_line() +
+  labs(
+    title = "Cumulative Hours Spent per Stream",
+    x = "Stream Date",
+    y = "Cumulative Hours Spent",
+    subtitle = paste("Total Hours Spent:", total_hours)
+  ) +
+  theme_minimal()
+
+
+```
+

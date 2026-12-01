@@ -1,0 +1,9 @@
+---
+title: "About"
+---
+
+About this site
+
+- observations: Jamie Gumbrell
+- analyses: Charles T. Gray
+- data: [blockdata package](https://softloud.github.io/blockdata/)
