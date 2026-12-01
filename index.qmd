@@ -31,7 +31,9 @@ blockdat |>
     y = "Cumulative Blocks Mined (in thousands)",
     subtitle = paste("Total Blocks Mined:", total_blocks_mined)
   ) +
-  theme_minimal()
+  theme_minimal(
+    base_size = 14
+  )
 
 
 ```
@@ -50,7 +52,9 @@ blockdat |>
     title = "Total Blocks Mined by Method",
     subtitle = paste("Total Blocks Mined:", total_blocks_mined)
   ) +
-  theme_minimal()
+  theme_minimal(
+    base_size = 14
+  )
 
 
 ```
